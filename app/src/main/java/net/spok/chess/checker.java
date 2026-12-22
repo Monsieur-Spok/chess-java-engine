@@ -347,7 +347,7 @@ public class checker {
     }
 
 
-    //the function that are used to get an estimation of how much a team is winning
+    //the function that are used to get an estimation of how much a team is winning at an instants
     public int evaluation(boolean side){
 
         int score = 0;  //here we just somme all the pieces to see who is winning 
@@ -361,6 +361,15 @@ public class checker {
         for (int[] coordinate : middle) {
             if(this.checkerboard[coordinate[0]][coordinate[1]]!=0){
                 score = score + (side(coordinate[0], coordinate[1])? 3 : -3);
+            }
+        }
+
+        for (int i = 0; i < 8; i++) {       //on lui fait developper ses pieces a ce fdp
+            if(this.checkerboard[0][i] != 0 && side(0, i)){
+                score--;
+            }
+            if (side(7,i)) {
+                score++;
             }
         }
 
@@ -384,15 +393,11 @@ public class checker {
 
             case 9: //le pion que je peux en passant
             case 10:        //le pion
-                if (tox == -10 || toy == -10) {
-                    System.out.println(tox+" "+ toy);
-                    this.print();
-                }
                 if (Math.abs(y-toy) == 2){      //je set le pion pour qu'on puisse le prendre en en passant si il avance de 2
                     guess = 9*sideInt(x, y);
                 }else if(tox != x && this.checkerboard[tox][toy] == 0){   //en passant
                     this.checkerboard[tox][y] = 0;
-                }else if (y == 0 || y == 7){     //promote
+                }else if (toy == 0 || toy == 7){     //promote
                     guess = 90 * sideInt(x, y);
                 }
                 break;
@@ -470,11 +475,13 @@ public class checker {
                 movesValue.add(checkerCopy.bestMoveComputation(!side, (short)(deepness-1))+(checkerCopy.evaluation(side)*deepness));     // we make a coefficient for every deepness end we add the current score to the past one.
             }
         }
-
-        int result = movesValue.getFirst();
-        for (int i = 1; i < movesValue.size(); i++) {
-            if (result < movesValue.get(i)) {
-                result  = movesValue.get(i);
+        int result = -1000;
+        if (movesValue.size() != 0){
+            result = movesValue.getFirst();
+            for (int i = 1; i < movesValue.size(); i++) {
+                if (result < movesValue.get(i)) {
+                    result  = movesValue.get(i);
+                }
             }
         }
 

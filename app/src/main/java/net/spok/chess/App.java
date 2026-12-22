@@ -6,15 +6,16 @@ package net.spok.chess;
 public class App {
 
     public static void main(String[] args) {
-        checker test = new  checker(new int[][]{
-                {0,0,0,0,0,0,0,0},
-                {0,0,0,0,0,0,0,0},
-                {0,0,-50,0,0,0,0,0},
-                {0,0,0,0,0,0,0,0},
-                {0,0,0,0,30,0,0,0},
-                {0,0,0,0,0,10,0,0},
-                {0,0,0,0,0,0,0,0},
-                {0,0,0,0,0,0,0,51}});
+        int[][] teste = new int[][]{
+                {0,0,0,90,0,0,-10,0},
+                {0,0,10,0,0,0,-10000,0},
+                {0,0,0,31,50,0,-10,0},
+                {0,0,0,0,10,0,-30,-50},
+                {0,0,10,0,-10,0,0,0},
+                {0,10000,0,0,-10,0,0,0},
+                {0,0,0,-10,0,0,-30,0},
+                {0,0,0,10,-90,-50,0,0}};
+        checker test = new  checker(teste);
         /*bestMoveComputation bla = new bestMoveComputation(0);
         Thread thread = new Thread(bla);
         thread.start();
@@ -25,12 +26,11 @@ public class App {
             System.out.println("oups");
         }
         System.out.println(" "+bla.getCaca());
-        *
+        */
         
-        game game = new game();
-        game.start();*/
-        test.print();
-        test.bestMove(true, (short)1);
+        game game = new game(false, false, 5);
+        game.start();
+       
 
         
     }
