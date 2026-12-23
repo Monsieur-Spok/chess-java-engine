@@ -1,6 +1,6 @@
 package net.spok.chess;
 
-import java.util.ArrayList;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
@@ -41,7 +41,13 @@ public class game {
     game(boolean J1, boolean J2, int deepness){
         joueur1 = J1;
         joueur2 = J2;
-        deepness = (short)deepness;
+        this.deepness = (short)deepness;
+    }
+    game(boolean J1, boolean J2, int deepness, int[][] checkerboard){
+        joueur1 = J1;
+        joueur2 = J2;
+        this.deepness = (short)deepness;
+        this.checker = new checker(checkerboard);
     }
 
 
@@ -118,7 +124,7 @@ public class game {
         }
 
         if(Math.abs(checker.evaluation(side)) > 1000 ){
-            System.out.println("La team " + ((side) ? "blanc" : "noir") + " a gagné.");
+            System.out.println("La team " + ((!side) ? "blanc" : "noir") + " a gagné.");
         }else{
             System.out.println("égalité");
         }

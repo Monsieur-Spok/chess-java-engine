@@ -7,14 +7,14 @@ public class App {
 
     public static void main(String[] args) {
         int[][] teste = new int[][]{
-                {0,0,0,90,0,0,-10,0},
-                {0,0,10,0,0,0,-10000,0},
-                {0,0,0,31,50,0,-10,0},
-                {0,0,0,0,10,0,-30,-50},
-                {0,0,10,0,-10,0,0,0},
-                {0,10000,0,0,-10,0,0,0},
-                {0,0,0,-10,0,0,-30,0},
-                {0,0,0,10,-90,-50,0,0}};
+                {0,10,0,0,0,-10,0,0},
+                {0,10,0,0,0,-10,0,0},
+                {0,10,0,0,0,0,-10,0},
+                {0,0,0,10,-10,0,0,0},
+                {0,0,10,0,0,0,-10,0},
+                {0,0,10,0,0,0,-10,0},
+                {0,10,0,0,0,-10,0,0},
+                {0,0,0,10,0,-10,0,0}};
         checker test = new  checker(teste);
         /*bestMoveComputation bla = new bestMoveComputation(0);
         Thread thread = new Thread(bla);
@@ -28,7 +28,7 @@ public class App {
         System.out.println(" "+bla.getCaca());
         */
         
-        game game = new game(false, false, 5);
+        game game = new game(false, false, 3);
         game.start();
        
 

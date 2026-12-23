@@ -196,9 +196,8 @@ public class checker {
                     }
                     if (x<7 && piece(x+1, y) == 9 && this.checkerboard[x+1][y+sens] == 0) { // en passant
                         coordinates.add(new int[] {x+1, y+sens});
-                    }
-                    if (x>0 && piece(x-1, y) == 9 && this.checkerboard[x-1][y+sens] == 0) {
-                        coordinates.add(new int[] {x+1, y+sens});
+                    }else if (x>0 && piece(x-1, y) == 9 && this.checkerboard[x-1][y+sens] == 0) {
+                        coordinates.add(new int[] {x-1, y+sens});   //I did bad copy paste and found out only days later that I had put "+" instead of "-"
                     }
                 }
                 break;
@@ -305,8 +304,8 @@ public class checker {
     public ArrayList<int[][]> getAllMove(boolean side){    //syntax : [[[piece that is moving, what it become],[startx, starty], spot1, spot2, ..., spotn], ..., [[piecen, what it become], spot1, ..., spotn]]     btw spot refers to the coordinate so int[2]
         //to anyone reading this I wanna say this is a decent piece of code
         ArrayList<int[][]> everyPieces = new ArrayList<>();
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
+        for (int i = 0; i < 8; i++) {       //got stuck for about half an hour because I've put a 7 instead of a 8.
+            for (int j = 0; j < 8; j++) {
                 if (this.side(i, j) == side && this.checkerboard[i][j] != 0){
 
                     List<int[]> coordinates = getMovePiece(i, j);
@@ -365,10 +364,10 @@ public class checker {
         }
 
         for (int i = 0; i < 8; i++) {       //on lui fait developper ses pieces a ce fdp
-            if(this.checkerboard[0][i] != 0 && side(0, i)){
+            if(this.checkerboard[i][0] != 0 && side(i, 0)){
                 score--;
             }
-            if (side(7,i)) {
+            if (side(i,7)) {
                 score++;
             }
         }
@@ -436,17 +435,23 @@ public class checker {
 
 
         // on itere sur la liste de scores pour trouver le meilleur
-        int[] bestIndex = null;
+        ArrayList<int[]> bestIndex = new ArrayList<int[]>();
         for (int i = 0; i < score.size(); i++) {
             for (int j = 0; j < score.get(i).length; j++) {
-                if (bestIndex == null || score.get(bestIndex[0])[bestIndex[1]] < score.get(i)[j]) {
-                    bestIndex = new int[] {i,j};
+                if (bestIndex.size() == 0 || score.get(bestIndex.getFirst()[0])[bestIndex.getFirst()[1]] < score.get(i)[j]) {
+                    bestIndex = new ArrayList<int[]>();
+                    bestIndex.add(new int[] {i,j});
+                }else if(score.get(bestIndex.getFirst()[0])[bestIndex.getFirst()[1]] == score.get(i)[j]){
+                    bestIndex.add(new int[] {i,j});
                 }
             }
         }
-        bestIndex[1] = bestIndex[1]+2;
+
+        int[] randBestIndex = bestIndex.get((int)(Math.random()*bestIndex.size()));     //we just make sure to add a bit of randomness for the option that have the same rating
+
+        randBestIndex[1] = randBestIndex[1]+2;
         
-        this.makeAMove(moves.get(bestIndex[0])[1][0], moves.get(bestIndex[0])[1][1], moves.get(bestIndex[0])[bestIndex[1]][0], moves.get(bestIndex[0])[bestIndex[1]][1], moves.get(bestIndex[0])[0][1]);
+        this.makeAMove(moves.get(randBestIndex[0])[1][0], moves.get(randBestIndex[0])[1][1], moves.get(randBestIndex[0])[randBestIndex[1]][0], moves.get(randBestIndex[0])[randBestIndex[1]][1], moves.get(randBestIndex[0])[0][1]);
         this.print();
 
     }
