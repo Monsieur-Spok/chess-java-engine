@@ -1,26 +1,27 @@
 package net.spok.chess;
 
-public class bestMoveComputation implements Runnable{
-    private volatile int caca;
 
-    bestMoveComputation(int caca){
-        this.caca = caca;
+
+public class bestMoveComputation extends checker implements Runnable{       //using inheritance is probably a shit idea but I'll change it
+    private volatile int retour;
+    private boolean side;
+    private short deepness;      //I know it depth but idk
+
+    
+    bestMoveComputation(int[][] checkerboard, boolean side, int deepness){
+        this.set(checkerboard);
+        this.side = side;
+        this.deepness = (short)deepness;
     }
 
     @Override
     public void run(){
-        for (int i = 0; i < 5; i++) {
-            try {
-                Thread.sleep(1000);
-                System.out.println(caca);
-            } catch (InterruptedException e) {
-                System.out.println("no!!");
-            }
-            caca++;
-        }
+        this.retour = bestMoveComputation(side, deepness);
     }
 
-    public int getCaca() {
-        return caca;
+
+
+    public int getretour() {
+        return retour;
     }
 }

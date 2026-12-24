@@ -15,9 +15,9 @@ public class App {
                 {0,0,10,0,0,0,-10,0},
                 {0,10,0,0,0,-10,0,0},
                 {0,0,0,10,0,-10,0,0}};
-        checker test = new  checker(teste);
-        /*bestMoveComputation bla = new bestMoveComputation(0);
-        Thread thread = new Thread(bla);
+        /*checker test = new  checker(teste);
+        bestMoveComputation bla = new bestMoveComputation(teste, true, 0);
+        Thread thread = new Thread(new bestMoveComputation(teste, true, 0));
         thread.start();
         try {
             thread.join();
@@ -25,7 +25,7 @@ public class App {
         } catch (InterruptedException e) {
             System.out.println("oups");
         }
-        System.out.println(" "+bla.getCaca());
+        System.out.println(bla+" "+thread.getClass());
         */
         
         game game = new game(false, false, 3);

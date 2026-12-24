@@ -412,8 +412,9 @@ public class checker {
 
         ArrayList<int[][]> moves = this.getAllMove(side);       // la liste des coups possibles
         ArrayList<int[]> score = new ArrayList<int[]>();                                 //la liste des valeurs pour chaque coups
-        checker computation = new checker(this.checkerboard);   // une nouvelle planche de jeu pour pas avoir de pbm avec les addresses memoires
-
+        ArrayList<Thread[]> threads = new ArrayList<Thread[]>();       //les differents thread pour que je puisse faire du multithreading et utiliser tout les coeurs du cpu
+        ArrayList<bestMoveComputation[]> listBestMoveComputations = new ArrayList<bestMoveComputation[]>();     //je stosk la class que je vais utiliser pour mes thread
+        checker computation = new checker(this.checkerboard);   // une nouvelle planche de jeu pour pas avoir de pbm avec les addresses memoires 
 
 
         //on itere sur tout les coups
@@ -424,12 +425,36 @@ public class checker {
             arrivingPiece = moves.get(i)[1];
 
             score.add(new int[moves.get(i).length-2]);    //just store shit
+            threads.add(new Thread[moves.get(i).length-2]);
+            listBestMoveComputations.add(new bestMoveComputation[moves.get(i).length-2]);
+
             for (int j = 2; j < moves.get(i).length; j++) {
 
                 computation.set(this.checkerboard);     //on joue le coup dans une copie de l'échéquier
                 computation.makeAMove(moves.get(i)[1][0], moves.get(i)[1][1], moves.get(i)[j][0], moves.get(i)[j][1], moves.get(i)[0][1]);      //x, y, tox, toy, guess         hopefully no mistake here
 
-                score.get(i)[j-2] = computation.bestMoveComputation(!side, deepness)+(computation.evaluation(side)*(deepness+1));    //RECURSIVITY HERE
+                listBestMoveComputations.get(i)[j-2] = new bestMoveComputation(computation.checkerboard, !side, (short)deepness);
+                
+                threads.get(i)[j-2] = new Thread(listBestMoveComputations.get(i)[j-2]);
+                threads.get(i)[j-2].start();//    //RECURSIVITY HERE    
+                
+            }
+        }
+
+        for (Thread[] litsT : threads) {
+            for (Thread t : litsT) {
+                try {
+                    t.join();
+                } catch (InterruptedException e) {
+                    //basically praying for this not to happen
+                    System.out.println("well we're fucked");
+                }
+            }
+        }
+
+        for (int i = 0; i < listBestMoveComputations.size(); i++) {
+            for (int j = 0; j < listBestMoveComputations.get(i).length; j++) {
+                score.get(i)[j] = computation.bestMoveComputation(!side, deepness)+(computation.evaluation(side)*(deepness+1));
             }
         }
 
@@ -458,7 +483,7 @@ public class checker {
 
 
 
-    private int bestMoveComputation (boolean side, short deepness){
+    public int bestMoveComputation (boolean side, short deepness){
         if (deepness == 0){
             return 0;
         }
