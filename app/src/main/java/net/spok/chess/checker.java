@@ -433,6 +433,8 @@ public class checker {
                 computation.set(this.checkerboard);     //on joue le coup dans une copie de l'échéquier
                 computation.makeAMove(moves.get(i)[1][0], moves.get(i)[1][1], moves.get(i)[j][0], moves.get(i)[j][1], moves.get(i)[0][1]);      //x, y, tox, toy, guess         hopefully no mistake here
 
+                score.get(i)[j-2] = computation.evaluation(side)*(deepness+1);      //on set la premiere value et on va rajouter petit a petit les truc obtenu avec de la recursivite
+
                 listBestMoveComputations.get(i)[j-2] = new bestMoveComputation(computation.checkerboard, !side, (short)deepness);
                 
                 threads.get(i)[j-2] = new Thread(listBestMoveComputations.get(i)[j-2]);
@@ -441,7 +443,7 @@ public class checker {
             }
         }
 
-        for (Thread[] litsT : threads) {
+        for (Thread[] litsT : threads) {        //on fait en sorte que le programme attende que tout les thread soient terminés
             for (Thread t : litsT) {
                 try {
                     t.join();
@@ -454,7 +456,7 @@ public class checker {
 
         for (int i = 0; i < listBestMoveComputations.size(); i++) {
             for (int j = 0; j < listBestMoveComputations.get(i).length; j++) {
-                score.get(i)[j] = computation.bestMoveComputation(!side, deepness)+(computation.evaluation(side)*(deepness+1));
+                score.get(i)[j] = score.get(i)[j] + listBestMoveComputations.get(i)[j].getretour();     //on rajoute les truc obtenu recursivement
             }
         }
 
